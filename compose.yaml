@@ -1,0 +1,10 @@
+# Optional local learning instance only. No production service configuration.
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    ports:
+      - "127.0.0.1:26333:6333"
+    volumes:
+      - ./data/qdrant:/qdrant/storage
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"

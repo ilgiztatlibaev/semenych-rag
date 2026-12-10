@@ -1,0 +1,150 @@
+{
+  "format_version": 1,
+  "export_kind": "sanitized educational source adaptation",
+  "created_date": "2026-12-10",
+  "license": "not selected",
+  "included_data": "Synthetic examples and deterministic test fixtures only; no source corpus, indexes, logs, model weights, credentials or runtime configuration.",
+  "core_module_mapping": [
+    {
+      "source": "desktop_rag/__init__.py",
+      "target": "desktop_rag/__init__.py",
+      "source_sha256": "d042793f178178aa798d0b1ead2ec85e887b18e31c481be4ff57779ea033ea14",
+      "export_sha256": "00866abd74a85a10ae57e5d8d1ec23d9db0fb6e0161d1fcd65898b8d0e4906c8",
+      "adaptation": "Same public RagConfig/RagService entry points."
+    },
+    {
+      "source": "desktop_rag/config.py",
+      "target": "desktop_rag/config.py",
+      "source_sha256": "3a1f05a54b667c0e16e4ac02b5b31092073b7817550abd9d62008fd5e18f1e0c",
+      "export_sha256": "fd9474e461fae4ac17ded7b7aaf5c2fa80911bc63056600c4637d237551acb24",
+      "adaptation": "Generic RAG_* environment variables, isolated localhost ports, relative data/model/corpus defaults, reranker defaults to none."
+    },
+    {
+      "source": "desktop_rag/embedding.py",
+      "target": "desktop_rag/embedding.py",
+      "source_sha256": "74b73051b29e4670b6d470880b8516e9d78b0443bb841f0fb0cbed0f1ab9b22c",
+      "export_sha256": "1e25b1683b9904db9bbad18edf089e5543d873bd793f8f98596781148166457c",
+      "adaptation": "Original ONNX and HTTP embedding algorithms; generic module description."
+    },
+    {
+      "source": "desktop_rag/errors.py",
+      "target": "desktop_rag/errors.py",
+      "source_sha256": "2b17daaa91ab2fe449c700ea027881e35cfc8a32b9878360d23f890beb4559e9",
+      "export_sha256": "829bd58a5221cfcd6ca346ea8501c330cf8896c733a8d5931efcc3b4a6b54f81",
+      "adaptation": "Unchanged infrastructure failure classification."
+    },
+    {
+      "source": "desktop_rag/ingestion_queue.py",
+      "target": "desktop_rag/ingestion_queue.py",
+      "source_sha256": "b5873d9c2c75fbd6d170f0bcc5d3fe45c508fedefee8f7f64bac156b6e37d25e",
+      "export_sha256": "36947274349c16c233f6c1f3dff487b0483772fbf386f7a4c7b95c9709202172",
+      "adaptation": "Original scheduling/coverage, RAG_* env; removed application-database dependency; optional prepared index may be absent."
+    },
+    {
+      "source": "desktop_rag/locking.py",
+      "target": "desktop_rag/locking.py",
+      "source_sha256": "15625b66b26feb5168fc195a8e1a20de1e8a952ab161cb212359bc0d6a7e5f35",
+      "export_sha256": "3faada1a0382c245957b410507555dccc15f05668da554e03cd041bcf1d8b765",
+      "adaptation": "Unchanged cross-process writer locking."
+    },
+    {
+      "source": "desktop_rag/pending_groups.py",
+      "target": "desktop_rag/pending_groups.py",
+      "source_sha256": "a23ef84f0a5d2b21c538330a04d010922023fa25ef0a3bf7d1acc452534cc7d5",
+      "export_sha256": "cf50d7329be53ab8edac97bc1db8a9d66ca22067fc183b4afa33261d48c96eaf",
+      "adaptation": "Unchanged pending duplicate grouping."
+    },
+    {
+      "source": "desktop_rag/pipeline.py",
+      "target": "desktop_rag/pipeline.py",
+      "source_sha256": "4c03be5799841b92d6ee883111aef428bffc7b83f9e8bbb12c04eaad134d2ace",
+      "export_sha256": "8170bbeff3f153e332439077a062d96da6c2804f103f3ebab9703e2f0e667882",
+      "adaptation": "Unchanged bounded preparation and upload pipelines."
+    },
+    {
+      "source": "desktop_rag/qdrant.py",
+      "target": "desktop_rag/qdrant.py",
+      "source_sha256": "aeda30044dbdb56cc445ef1ff2be168e70dce3e030b7d1a46af61fe0d7cbad8f",
+      "export_sha256": "0430341cf60f4803123920fd2fef42899e6df3bd31689b8cb4249c7bef17ac70",
+      "adaptation": "Unchanged Qdrant REST storage, publication filtering and write barriers."
+    },
+    {
+      "source": "desktop_rag/ranking.py",
+      "target": "desktop_rag/ranking.py",
+      "source_sha256": "b06de20da309d7f347e3de6b9a54caa80c4184187dc71b6d8e2c9a1fafe87db6",
+      "export_sha256": "520423d5c57e83550403693805da60a6b681c5dcb91480877ca520d9527b3b3c",
+      "adaptation": "Original optional lexical ranking retained for legacy programmatic API; standalone CLI uses pure dense document search."
+    },
+    {
+      "source": "desktop_rag/service.py",
+      "target": "desktop_rag/service.py",
+      "source_sha256": "813706f0c18793b69c4ef0f560debbd388462020e693b001a6a2ddd0ae5a1da5",
+      "export_sha256": "c35627db7b4971bc846c9eb46cd463e28d421880b20dbae19767e4450efd239b",
+      "adaptation": "Original extraction/revision/checkpoint/spool/search/document-view logic; RAG_* env and non-HTTP source identifiers."
+    },
+    {
+      "source": "desktop_rag/sources.py",
+      "target": "desktop_rag/sources.py",
+      "source_sha256": "0bf9771b7d238909a21e9e8ac911465672814a1890953f0d075374aec993fdac",
+      "export_sha256": "af4bd06b5ce248c2b5804435c39cdd508f1b59c7c7f56db459cea2203c710e7f",
+      "adaptation": "Original bounded extractors/read-only prepared adapter; synthetic primary PST name, generic sensitive/generated directory policy."
+    },
+    {
+      "source": "desktop_app/backend/local_qwen.py",
+      "target": "desktop_rag/local_qwen.py",
+      "source_sha256": "ec8e51a6f09f87f85f787f21f7625ce5ff5dd61b01baed6f1e98839b8d89e79d",
+      "export_sha256": "f70ab7b3c3104494a68eb46ad4e25c81f813cfa5609b7da13721f73713aa011b",
+      "adaptation": "Original loopback client, generic local model/key path and RAG_LLM_* env."
+    },
+    {
+      "source": "desktop_app/backend/spreadsheet_context.py",
+      "target": "desktop_rag/spreadsheet_context.py",
+      "source_sha256": "7a9ddb17663d6afab299cbf8b147372dbac17266092d6c3b988c36a4e72a6bcd",
+      "export_sha256": "9a3853cffb325af94a4b8b2856eed3ea435ec0bd8f3a023354f7f768c777031e",
+      "adaptation": "Unchanged bounded saved-formula-value reader."
+    },
+    {
+      "source": "desktop_app/backend/demo.py",
+      "target": "desktop_rag/grounding.py",
+      "source_sha256": "bf8a64a50c50733cb6df6db23f5e85df9ff46ce3a33d656378311e99149b3ae7",
+      "export_sha256": "65fb6214b2bce8bb7e5f2717d86100decd068a5440b1edaa6eff2304d47e21cb",
+      "adaptation": "Extracted actual joined_passages, IndexedReader, structured context expansion and grounded_answer. Replaced web sessions/store with explicit source/service arguments. Generic source-only prompt; context default 24000 characters."
+    }
+  ],
+  "new_entry_points": [
+    "desktop_rag/__main__.py",
+    "desktop_rag/model_package.py"
+  ],
+  "tests": "Ported synthetic core/document/pipeline/Qdrant REST/context/LLM regression tests, with mocked HTTP transports. Added standalone CLI and manifest tests. No opt-in live service tests are included.",
+  "excluded_components": [
+    "web UI and FastAPI handlers",
+    "Android",
+    "Telegram and broker",
+    "application users and sessions",
+    "production workers, supervisor, deploy scripts and tunnels",
+    "working documents, indexes and QA data",
+    "all model weights and keys"
+  ],
+  "verification": {
+    "python": "3.12",
+    "unit_regression_tests": 180,
+    "unit_regression_result": "passed",
+    "live_services_required_for_unit_tests": false,
+    "external_model_download_performed_for_unit_tests": false,
+    "live_smoke": {
+      "pipeline": "index -> dense search -> ask",
+      "data": "two included synthetic files",
+      "result": "passed; zero indexing errors; answer with two verified quotes",
+      "backends": "existing local CPU ONNX embedding package, separate temporary Qdrant collection, loopback LLM",
+      "model_downloads": false,
+      "temporary_collection_deleted": true,
+      "production_index_changed": false,
+      "performance_benchmark": false
+    }
+  },
+  "limitations": [
+    "Quote occurrence verification does not establish semantic entailment of every answer claim.",
+    "Index/search need a prepared compatible local E5 ONNX package and a separate loopback Qdrant.",
+    "Ask also needs an independently configured loopback LLM server and its local key file."
+  ]
+}

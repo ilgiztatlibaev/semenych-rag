@@ -1,0 +1,46 @@
+flowchart TB
+    gateway["Внешний HTTPS gateway<br/>Только доступ в production<br/>Вне учебного ядра"]
+
+    subgraph pc["Локальный ПК: вычисления, модели и хранение"]
+        backend["Backend Python управляет компонентами"]
+
+        subgraph offline["1. OFFLINE: индексирование"]
+            direction LR
+            originals["Оригиналы<br/>Только чтение"]
+            parsers["Форматные парсеры Python<br/>Office / PDF / текст<br/>PDF без OCR"]
+            chunks["Структурные части и чанки<br/>350 токенов<br/>Перекрытие 48"]
+            e5doc["multilingual-e5-small<br/>Документы: passage:<br/>384 измерения, L2"]
+            vectors[("Qdrant<br/>Cosine<br/>vector + text + locator")]
+            originals --> parsers --> chunks --> e5doc --> vectors
+        end
+
+        registry[("SQLite: служебное состояние<br/>Реестр / SHA-256 / версии / очередь<br/>Отдельно от векторной базы")]
+        prepared[("Готовый текстовый индекс SQLite<br/>Необязательный промежуточный вход<br/>Чтение без изменения источника")]
+        prepared -.-> chunks
+
+        subgraph online["2. ONLINE: поиск и ответ"]
+            direction LR
+            question["Вопрос<br/>История уточнений<br/>Части составного запроса"]
+            e5query["E5: та же модель<br/>Запрос: query:<br/>384 измерения"]
+            ann["ANN в Qdrant<br/>Готовые версии + ACL<br/>Reranker по выбору"]
+            choice["Пользователь выбирает<br/>найденные источники"]
+            context["Контекст выбранных источников<br/>Полный текст, если помещается<br/>Иначе до 32 hits на документ<br/>Расширение до родителя: абзац / таблица / лист<br/>Лимит 24 000 символов"]
+            qwen["Qwen3.5-4B<br/>GGUF / llama.cpp<br/>Локальная генерация"]
+            citations["Проверка цитат<br/>Сверка с выбранными<br/>источниками и локаторами"]
+            answer["Ответ<br/>Проверенные цитаты<br/>Ссылки на источники"]
+            question --> e5query --> ann --> choice --> context --> qwen --> citations --> answer
+        end
+        vectors --> ann
+    end
+
+    gateway -.-> backend
+    note["Ограничения: OCR не подключён; веса моделей не входят в репозиторий.<br/>Пунктир: необязательные компоненты."]
+
+    classDef index fill:#F1F8FD,stroke:#176BA0,color:#24334D;
+    classDef query fill:#F0F9F5,stroke:#207B63,color:#24334D;
+    classDef control fill:#FFF9EA,stroke:#B58A31,color:#24334D;
+    classDef optional fill:#FAFBFC,stroke:#91A1B3,color:#53647A,stroke-dasharray:5 4;
+    class originals,parsers,chunks,e5doc,vectors index;
+    class question,e5query,ann,choice,context,qwen,citations,answer query;
+    class registry control;
+    class gateway,prepared optional;

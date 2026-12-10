@@ -1,0 +1,10 @@
+# Versions verified in the source project's existing Python 3.12 environment.
+httpx==0.28.1
+numpy==2.5.5
+onnxruntime==1.32.0
+tokenizers==0.23.3
+openpyxl==3.1.5
+python-docx==1.2.0
+pypdf==6.20.0
+pytest==9.1.1
+# Optional .pptx/.xls/.msg readers are declared in pyproject.toml [formats].
